@@ -1,0 +1,30 @@
+name: Branch Based Deploy
+
+on:
+  push:
+    branches: [ development, main ]
+
+  jobs:
+    deploy-dev:
+      if: github.ref == 'refs/head/development'
+      runs-on: ubuntu-latest
+      enviornment: development
+
+      steps:
+        - name: Deploy to Development
+          run: |
+            echo "Branch     : ${{ github.ref_name }}"
+            echo "Enviornment : ${{ vars.APP_ENV }}"
+            echo "Deploying to the DEVELOPMENT enviornment"
+
+    deploy-prod:
+      if: github.ref == 'refs/head/production'
+      runs-on: ubuntu-latest
+      enviornment: production
+
+      steps:
+        - name: Deploy to Production
+          run: |
+            echo "Branch     : ${{ github.ref_name }}"
+            echo "Enviornment : ${{ vars.APP_ENV }}"
+            echo "Deploying to the PRODUCTION enviornment"
