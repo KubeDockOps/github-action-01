@@ -1,10 +1,12 @@
-name: Events demo
+name: Events Demo
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
+
   pull_request:
-    branches: [main]
+    branches: [ main ]
+
   workflow_dispatch:
     inputs:
       reason:
@@ -15,12 +17,12 @@ on:
   schedule:
     - cron: '30 3 * * 1-5'
 
-  jobs:
-    show-event:
-      runs-on: ubuntu-latest
+jobs:
+  show-event:
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: Print event details
+    steps:
+      - name: Print event details
         run: |
           echo "Event name : ${{ github.event_name }}"
           echo "Branch/ref : ${{ github.ref }}"
