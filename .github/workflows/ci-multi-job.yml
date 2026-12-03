@@ -1,8 +1,8 @@
-name: CI MultiJobs
+name: CI Multi Job
 
 on:
   push:
-    branches: [ main, development]
+    branches: [ main, development ]
 
   workflow_dispatch:
 
@@ -12,6 +12,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -23,27 +24,30 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dist
-          path: dist/ 
+          path: dist/
 
   test:
     runs-on: ubuntu-latest
-    steps:
 
+    steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Run tests
-        run: npm test 
+      - name: Run unit tests
+        run: npm test
+
   package:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/download-artifact@v4
+      - name: Download the build output
+        uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
+
       - name: Show what we packaged
         run: ls -R dist
-
-
