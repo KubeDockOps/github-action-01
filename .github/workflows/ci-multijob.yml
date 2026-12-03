@@ -42,7 +42,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: dist
-          dest: dist
+          path: dist
       - name: Show what we packaged
         run: ls -R dist
 
