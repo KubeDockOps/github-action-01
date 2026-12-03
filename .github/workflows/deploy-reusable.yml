@@ -3,8 +3,8 @@ name: Reusable Deploy
 on:
   workflow_call:
     inputs:
-      enviornment:
-        description: 'Target enviornment name'
+      environment:
+        description: 'Target environment name'
         required: true
         type: string
 
@@ -21,7 +21,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    enviornment: ${{ inputs.enviornment }}
+    environment: ${{ inputs.environment }}
 
     steps:
       - name: Deploy
