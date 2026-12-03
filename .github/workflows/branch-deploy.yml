@@ -28,3 +28,4 @@ jobs:
           echo "Branch      : ${{ github.ref_name }}"
           echo "Environment : ${{ vars.APP_ENV }}"
           echo "Deploying to the PRODUCTION environment"
+
