@@ -23,7 +23,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dist
-          dest: dist/ 
+          path: dist/ 
 
   test:
     runs-on: ubuntu-latest
