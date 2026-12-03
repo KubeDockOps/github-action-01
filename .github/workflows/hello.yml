@@ -1,0 +1,28 @@
+name: Hello Github Actions
+
+on:
+  push:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say Hello
+        run: echo "Hello From Github actions"
+
+      - name: Show where we are running
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Event     : ${{ github.event_name }}"
+          echo "Triggered By: ${{ github.actor }}"
+          echo "Runner OS:"  ${{ runner.os }}
+
+      - name: List files before checkout
+        run: ls -la 
+
+      - name: Checkout the code
+        uses: actions/checkout@v4
+
+      - name: List files After checkout
+        run: ls -la
