@@ -1,0 +1,35 @@
+name: Reusable Deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: 'Target environment name'
+        required: true
+        type: string
+
+      app_version:
+        description: 'Version being deployed'
+        required: false
+        type: string
+        default: '0.0.0'
+
+    secrets:
+      deploy_token:
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+
+    steps:
+      - name: Deploy
+        env:
+          DEPLOY_TOKEN: ${{ secrets.deploy_token }}
+
+        run: |
+          echo "Deploying version ${{ inputs.app_version }}"
+          echo "Target environment: ${{ inputs.environment }}"
+          echo "Token length: ${#DEPLOY_TOKEN} characters"
+          echo "Printing the token directly: $DEPLOY_TOKEN"
